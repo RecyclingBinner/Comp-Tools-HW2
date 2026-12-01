@@ -3,11 +3,17 @@ import pandas as pd
 df = pd.read_csv("data/Stickle_RNAseq.tsv", sep="\t")
 print(df.shape)
 print(df.columns[:6].tolist())
-print(df.iloc[:5, :8])
 long = df.melt(
     id_vars=["Individual", "Genotype", "Microbiota", "Geno&Micro"],
     var_name="gene",
     value_name="count",
 )
-print(long.shape)
 print(long.head())
+
+gene_means = long.groupby("gene")["count"].mean().sort_values()
+zero_frac = long.groupby("gene")["count"].apply(lambda x: (x == 0).mean())
+my_genes = gene_means.head(4).index.tolist()
+
+print(zero_frac[gene_means.head(10).index])
+print(gene_means.head(10))
+print(my_genes)
