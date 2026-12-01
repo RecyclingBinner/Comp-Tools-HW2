@@ -1,0 +1,9 @@
+name: hw2
+channels:
+  - conda-forge
+dependencies:
+  - python
+  - matplotlib
+  - pandas
+  - jupyter
+
