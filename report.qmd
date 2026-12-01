@@ -1,0 +1,56 @@
+---
+title: "Low Expression Stickleback Genes"
+author: "Andre Olarra"
+format:
+  html:
+    embed-resources: true
+---
+
+```{python}
+#| label: setup
+#| include: false
+%run scripts/analyze_stickleback.py
+from IPython.display import Image
+import platform
+n_fish = df.shape[0]
+n_genes = long["gene"].nunique()
+```
+
+In this assignment we used a script that took RNA-seq expression counts from `{python} n_fish` Sticklebacks, allowing us to compare `{python} n_genes` genes. I looked for the genes with the lowest expression.
+While there were no uniformly low genes, I found that `{python} ", ".join(my_genes)`  had the lowest overall mean counts.
+@fig-violin shows that each of these genes is expressed mostly in one genotype and is almost absent in the the other.
+@fig-meanvar appears to show that some genes could differ strongly between groups. I'm unsure, as all of the genes sit above the red line.
+
+
+```{python}
+#| label: fig-violin
+#| fig-cap: "Counts for the four lowest-expressed genes in each genotype × microbiota group (n = 20 fish per group)."
+#| echo: false
+Image(filename="results/four_genes_violin.png")
+```
+
+```{python}
+#| label: fig-meanvar
+#| fig-cap: "Mean versus variance of counts for all genes across all fish, on log–log axes. The red line marks variance = mean, the Poisson expectation."
+#| echo: false
+Image(filename="results/mean_variance.png")
+```
+
+To check whether the counts behave like sampling noise, I compared each
+gene's average and variance across all fish (@fig-meanvar). If the counts followed a
+Poisson distribution, the variance would be similar to the mean:
+
+$$
+P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!}, \qquad \mathrm{E}[X] = \mathrm{Var}[X] = \lambda
+$$
+
+Since every gene lies above the red variance = mean line, the counts appear to be overdispersed. I think the differences between each fish, their genotypes, and possibly treatments are responsible for this. This adds variance beyond regular Poisson noise.
+
+## Methods
+
+The analysis ran locally on my Windows laptop under WSL, in a conda
+environment named hw2 with Python. The script `scripts/analyze_stickleback.py`
+reads `Stickle_RNAseq.tsv`, reshapes it, and writes all tables and figures to
+my results directory.
+
+Code and deliverables are available at <https://github.com/RecyclingBinner/Comp-Tools-HW2>.
