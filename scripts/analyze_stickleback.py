@@ -26,3 +26,13 @@ summary = (
 )
 print(summary)
 summary.to_csv("results/summary_four_genes.csv", index=False)
+
+mean_var = (
+    long.groupby("gene")["count"]
+    .agg(["mean", "var"])
+    .reset_index()
+)
+print(mean_var.shape)
+print(mean_var.describe())
+print("genes with zero mean or variance:", ((mean_var["mean"] == 0) | (mean_var["var"] == 0)).sum())
+mean_var.to_csv("results/gene_mean_variance.csv", index=False)
