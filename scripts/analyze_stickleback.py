@@ -17,3 +17,12 @@ my_genes = gene_means.head(4).index.tolist()
 print(zero_frac[gene_means.head(10).index])
 print(gene_means.head(10))
 print(my_genes)
+
+four = long[long["gene"].isin(my_genes)]
+summary = (
+    four.groupby(["gene", "Genotype", "Microbiota"])["count"]
+    .agg(["mean", "median", "std"])
+    .reset_index()
+)
+print(summary)
+summary.to_csv("results/summary_four_genes.csv", index=False)
